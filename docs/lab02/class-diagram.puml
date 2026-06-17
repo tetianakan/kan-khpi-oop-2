@@ -1,0 +1,74 @@
+@startuml
+title Lab02 - University Sports Sections
+
+class SportsCenter {
+  - name: String
+  - building: String
+  - sections: List<SportsSection>
+  - students: List<Student>
+  - coaches: List<Coach>
+  - enrollments: List<SectionEnrollment>
+  - trainingSessions: List<TrainingSession>
+  + addSection(section: SportsSection): void
+  + registerStudent(student: Student): void
+  + registerCoach(coach: Coach): void
+  + enrollStudent(student: Student, section: SportsSection, date: LocalDate): SectionEnrollment
+  + scheduleTraining(section: SportsSection, coach: Coach, date: LocalDate): TrainingSession
+}
+
+class SportsSection {
+  - sectionId: String
+  - name: String
+  - sportType: String
+  - capacity: int
+  - mainCoach: Coach
+  + hasFreePlaces(currentStudents: int): boolean
+  + hasSectionId(sectionId: String): boolean
+}
+
+class Student {
+  - studentId: String
+  - fullName: String
+  - groupName: String
+  + hasStudentId(studentId: String): boolean
+  + belongsToGroup(groupName: String): boolean
+}
+
+class Coach {
+  - coachId: String
+  - fullName: String
+  - specialization: String
+  + hasCoachId(coachId: String): boolean
+  + teachesSport(sportType: String): boolean
+}
+
+class SectionEnrollment {
+  - enrollmentId: String
+  - date: LocalDate
+  - student: Student
+  - section: SportsSection
+  + isForStudent(student: Student): boolean
+  + isForSection(section: SportsSection): boolean
+}
+
+class TrainingSession {
+  - sessionId: String
+  - date: LocalDate
+  - section: SportsSection
+  - coach: Coach
+  + isScheduledFor(date: LocalDate): boolean
+  + isLedBy(coach: Coach): boolean
+}
+
+SportsCenter "1" o-- "*" SportsSection : агрегує секції
+SportsCenter "1" o-- "*" Student : обліковує студентів
+SportsCenter "1" o-- "*" Coach : обліковує тренерів
+SportsCenter "1" *-- "*" SectionEnrollment : створює записи
+SportsCenter "1" *-- "*" TrainingSession : створює тренування
+SportsSection "*" -- "1" Coach : має основного тренера
+SectionEnrollment "*" -- "1" Student : записаний студент
+SectionEnrollment "*" -- "1" SportsSection : обрана секція
+TrainingSession "*" -- "1" SportsSection : тренування секції
+TrainingSession "*" -- "1" Coach : проводить тренер
+
+@enduml
