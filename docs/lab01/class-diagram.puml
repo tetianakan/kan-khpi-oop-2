@@ -1,0 +1,62 @@
+@startuml
+title Lab01 - University Sports Sections
+
+class SportsCenter {
+  - centerId: String
+  - name: String
+  - building: String
+  + hasCenterId(centerId: String): boolean
+  + isLocatedIn(building: String): boolean
+}
+
+class SportsSection {
+  - sectionId: String
+  - name: String
+  - sportType: String
+  - capacity: int
+  + hasFreePlaces(currentStudents: int): boolean
+  + hasSectionId(sectionId: String): boolean
+}
+
+class Student {
+  - studentId: String
+  - fullName: String
+  - groupName: String
+  + hasStudentId(studentId: String): boolean
+  + belongsToGroup(groupName: String): boolean
+}
+
+class Coach {
+  - coachId: String
+  - fullName: String
+  - specialization: String
+  + hasCoachId(coachId: String): boolean
+  + teachesSport(sportType: String): boolean
+}
+
+class SectionEnrollment {
+  - enrollmentId: String
+  - date: LocalDate
+  - student: Student
+  - section: SportsSection
+  + isForStudent(student: Student): boolean
+  + isForSection(section: SportsSection): boolean
+}
+
+class TrainingSession {
+  - sessionId: String
+  - date: LocalDate
+  - section: SportsSection
+  - coach: Coach
+  + isScheduledFor(date: LocalDate): boolean
+  + isLedBy(coach: Coach): boolean
+}
+
+SportsCenter "1" -- "*" SportsSection : координує секції
+SportsSection "*" -- "1" Coach : має основного тренера
+Student "1" -- "*" SectionEnrollment : записується до секцій
+SectionEnrollment "*" -- "1" SportsSection : стосується секції
+SportsSection "1" -- "*" TrainingSession : має тренування
+TrainingSession "*" -- "1" Coach : проводить тренер
+
+@enduml
