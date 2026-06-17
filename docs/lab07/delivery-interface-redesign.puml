@@ -1,0 +1,20 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+interface PricedDelivery {
+  + calculatePrice(weightKg: double, distanceKm: int): double
+}
+
+interface RangeLimited {
+  + canReach(distanceKm: int): boolean
+}
+
+class CourierDelivery
+class ParcelLockerDelivery
+class DroneDelivery
+
+PricedDelivery <|.. CourierDelivery
+PricedDelivery <|.. ParcelLockerDelivery
+PricedDelivery <|.. DroneDelivery
+RangeLimited <|.. DroneDelivery
+@enduml

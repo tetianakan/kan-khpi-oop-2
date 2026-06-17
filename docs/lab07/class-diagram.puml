@@ -1,0 +1,52 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+interface Assignable {
+  + assignTo(memberName: String): String
+  + currentAssignee(): String
+}
+
+interface Commentable {
+  + addComment(author: String, message: String): String
+  + commentCount(): int
+}
+
+class TaskCard {
+  - taskId: String
+  - title: String
+  - priority: String
+  - assignee: String
+  - comments: List<String>
+  + assignTo(memberName: String): String
+  + currentAssignee(): String
+  + addComment(author: String, message: String): String
+  + commentCount(): int
+}
+
+class BugReport {
+  - bugId: String
+  - severity: String
+  - reproducible: boolean
+  - assignee: String
+  - comments: List<String>
+  + assignTo(memberName: String): String
+  + currentAssignee(): String
+  + addComment(author: String, message: String): String
+  + commentCount(): int
+}
+
+class ReviewNote {
+  - noteId: String
+  - filePath: String
+  - lineNumber: int
+  - comments: List<String>
+  + addComment(author: String, message: String): String
+  + commentCount(): int
+}
+
+Assignable <|.. TaskCard
+Commentable <|.. TaskCard
+Assignable <|.. BugReport
+Commentable <|.. BugReport
+Commentable <|.. ReviewNote
+@enduml
