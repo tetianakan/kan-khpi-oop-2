@@ -1,0 +1,35 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class LibraryItem {
+  - inventoryNumber: String
+  - title: String
+  - publicationYear: int
+  - available: boolean
+}
+
+class Book {
+  - author: String
+  - genre: String
+}
+
+class Magazine {
+  - issueNumber: int
+  - month: String
+}
+
+class Newspaper {
+  - publicationDate: LocalDate
+  - city: String
+}
+
+class EBook {
+  - fileFormat: String
+  - downloadSizeMb: double
+}
+
+LibraryItem <|-- Book
+LibraryItem <|-- Magazine
+LibraryItem <|-- Newspaper
+LibraryItem <|-- EBook
+@enduml

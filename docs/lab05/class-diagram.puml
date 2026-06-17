@@ -1,0 +1,41 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class Building {
+  - address: String
+  - floors: int
+  + description(): String
+  + structuralType(): String
+}
+
+class PublicBuilding {
+  - serviceType: String
+  - dailyVisitors: int
+  + description(): String
+}
+
+class EducationalBuilding {
+  - institutionName: String
+  - classrooms: int
+  + addClassrooms(int): void
+  + description(): String
+}
+
+class UniversityCampusBuilding <<final>> {
+  - facultyName: String
+  - laboratories: int
+  + addLaboratories(int): void
+  + description(): String
+}
+
+class MedicalBuilding <<final>> {
+  - departmentCount: int
+  - hasEmergencyService: boolean
+  + description(): String
+}
+
+Building <|-- PublicBuilding
+PublicBuilding <|-- EducationalBuilding
+EducationalBuilding <|-- UniversityCampusBuilding
+PublicBuilding <|-- MedicalBuilding
+@enduml
