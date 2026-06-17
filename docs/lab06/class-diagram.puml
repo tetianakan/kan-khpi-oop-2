@@ -1,0 +1,38 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+abstract class DeliveryMethod {
+  - methodId: String
+  - destinationCity: String
+  - baseFee: double
+  - active: boolean
+  + summary(): String
+  + deactivate(): void
+  + calculatePrice(weightKg: double, distanceKm: int): double
+}
+
+class CourierDelivery {
+  - courierName: String
+  - express: boolean
+  + calculatePrice(weightKg: double, distanceKm: int): double
+  + deliveryWindow(): String
+}
+
+class ParcelLockerDelivery {
+  - lockerCode: String
+  - storageDays: int
+  + calculatePrice(weightKg: double, distanceKm: int): double
+  + pickupInstruction(): String
+}
+
+class DroneDelivery {
+  - maxFlightRangeKm: int
+  - batteryReservePercent: int
+  + calculatePrice(weightKg: double, distanceKm: int): double
+  + canReach(distanceKm: int): boolean
+}
+
+DeliveryMethod <|-- CourierDelivery
+DeliveryMethod <|-- ParcelLockerDelivery
+DeliveryMethod <|-- DroneDelivery
+@enduml

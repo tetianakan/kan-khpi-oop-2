@@ -1,0 +1,23 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+abstract class SportsPerson {
+  - personId: String
+  - fullName: String
+  + summary(): String
+  + roleDescription(): String
+}
+
+class Student {
+  - groupName: String
+  + roleDescription(): String
+}
+
+class Coach {
+  - specialization: String
+  + roleDescription(): String
+}
+
+SportsPerson <|-- Student
+SportsPerson <|-- Coach
+@enduml
