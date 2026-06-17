@@ -1,0 +1,22 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Lab04TestNgSuite" verbose="1">
+    <test name="SportsSectionAccountingTests">
+        <groups>
+            <run>
+                <include name="smoke"/>
+                <include name="domain"/>
+                <include name="negative"/>
+                <include name="data"/>
+                <include name="relation"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="ua.khpi.oop.lab04.StudentTest"/>
+            <class name="ua.khpi.oop.lab04.CoachTest"/>
+            <class name="ua.khpi.oop.lab04.SportsSectionTest"/>
+            <class name="ua.khpi.oop.lab04.SectionEnrollmentTest"/>
+            <class name="ua.khpi.oop.lab04.TrainingSessionTest"/>
+            <class name="ua.khpi.oop.lab04.SportsCenterTest"/>
+        </classes>
+    </test>
+</suite>
