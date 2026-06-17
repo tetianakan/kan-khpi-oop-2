@@ -1,0 +1,36 @@
+@startuml
+title Lab03 - University Sports Sections Tested With JUnit Jupiter
+
+class SportsCenter {
+  - name: String
+  - building: String
+  - sections: List<SportsSection>
+  - students: List<Student>
+  - coaches: List<Coach>
+  - enrollments: List<SectionEnrollment>
+  - trainingSessions: List<TrainingSession>
+  + addSection(section: SportsSection): void
+  + registerStudent(student: Student): void
+  + registerCoach(coach: Coach): void
+  + enrollStudent(student: Student, section: SportsSection, date: LocalDate): SectionEnrollment
+  + scheduleTraining(section: SportsSection, coach: Coach, date: LocalDate): TrainingSession
+}
+
+class SportsSection
+class Student
+class Coach
+class SectionEnrollment
+class TrainingSession
+
+SportsCenter "1" o-- "*" SportsSection
+SportsCenter "1" o-- "*" Student
+SportsCenter "1" o-- "*" Coach
+SportsCenter "1" *-- "*" SectionEnrollment
+SportsCenter "1" *-- "*" TrainingSession
+SportsSection "*" -- "1" Coach
+SectionEnrollment "*" -- "1" Student
+SectionEnrollment "*" -- "1" SportsSection
+TrainingSession "*" -- "1" SportsSection
+TrainingSession "*" -- "1" Coach
+
+@enduml
