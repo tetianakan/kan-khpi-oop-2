@@ -1,0 +1,73 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+interface ProjectItem {
+  + getId(): String
+  + getTitle(): String
+  + getStatus(): WorkStatus
+  + toTextLine(): String
+}
+
+enum WorkStatus {
+  TODO
+  IN_PROGRESS
+  REVIEW
+  BLOCKED
+  DONE
+}
+
+class TaskCard {
+  - id: String
+  - title: String
+  - status: WorkStatus
+  - assignee: String
+  - estimateHours: int
+  + toTextLine(): String
+}
+
+class BugReport {
+  - id: String
+  - title: String
+  - status: WorkStatus
+  - severity: String
+  - reproducible: boolean
+  - assignee: String
+  + toTextLine(): String
+}
+
+class ReviewNote {
+  - id: String
+  - filePath: String
+  - lineNumber: int
+  - status: WorkStatus
+  - author: String
+  - message: String
+  + toTextLine(): String
+}
+
+class ProjectWorkspace {
+  - items: List<ProjectItem>
+  + addItem(item: ProjectItem): void
+  + getItems(): List<ProjectItem>
+  + findById(id: String): Optional<ProjectItem>
+  + findByStatus(status: WorkStatus): List<ProjectItem>
+}
+
+class ProjectWorkspaceFileManager {
+  + saveAsText(workspace: ProjectWorkspace, path: Path): void
+  + loadFromText(path: Path): ProjectWorkspace
+  + serialize(workspace: ProjectWorkspace, path: Path): void
+  + deserialize(path: Path): ProjectWorkspace
+}
+
+class InvalidProjectItemException
+
+ProjectItem <|.. TaskCard
+ProjectItem <|.. BugReport
+ProjectItem <|.. ReviewNote
+ProjectWorkspace "1" o-- "*" ProjectItem
+ProjectItem --> WorkStatus
+ProjectWorkspaceFileManager ..> ProjectWorkspace
+ProjectWorkspaceFileManager ..> InvalidProjectItemException
+ProjectWorkspace ..> InvalidProjectItemException
+@enduml
